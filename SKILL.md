@@ -80,7 +80,10 @@ Columns on the overview table:
 - The table is JS-rendered — `web_extract` alone tends to return loading stubs or missing tables; use the browser, wait ~5 s, then parse
 - Pagination defaults: 10 rows per page (~140+ bills total for the current Gesetzgebungsperiode); the default filter shows only the *current* period (e.g. XXVIII starting Oct 2024) — switch/reset that filter before expecting older entries
 - Row links are relative — prefix `https://www.parlament.gv.at` when printing detail URLs; never reconstruct a number from memory if it is not in the row
+- Detail pages: navigate **directly** with the full URL built from the row's link path (`browser_navigate`) instead of clicking snapshot ref IDs — on some snapshots links lose their `[eNN]` refs and clicks break
+- The pagination controls block ("1 von N") is rendered twice per page — ignore duplicates when parsing counts
 - *Einlangen* dates cluster: several bills can carry the same stamp (batch submission by one ministry) — still separate list items, same day noted once
+- Some **Stellungnahmen** cells are empty in early review phases — treat as 0/open for commentary, never omit the row
 - Keep summary language German to match source data
 
 ## Verification
